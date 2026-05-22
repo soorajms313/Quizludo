@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Structure Nodes</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-wrapper">
+        <div id="game-container">
+            <!-- Ludo Board Elements -->
+            <div id="board">
+                <!-- 52 Nodes will be dynamically generated here -->
+            </div>
+        <!-- Player Bases -->
+        <div class="base p1-base" id="base-0"></div>
+        <div class="controls p1-controls" id="controls-0"></div>
+        <div class="base p2-base" id="base-1"></div>
+        <div class="controls p2-controls" id="controls-1"></div>
+        <div class="base p3-base" id="base-2"></div>
+        <div class="controls p3-controls" id="controls-2"></div>
+        <div class="base p4-base" id="base-3"></div>
+        <div class="controls p4-controls" id="controls-3"></div>
+        </div>
+
+        <div id="side-panel">
+            <div id="center-widget">
+                <div id="phase-header">LOBBY_STATE</div>
+                
+                <!-- Lobby UI -->
+                <div id="lobby-ui" class="active">
+                    <h2>Awaiting Players</h2>
+                    <p>Click your corner JOIN button to connect.</p>
+                    <div class="player-join-status">
+                        <div class="p-status p1-text">P1 (Red): <span id="p1-join">Waiting...</span></div>
+                        <div class="p-status p2-text">P2 (Green): <span id="p2-join">Waiting...</span></div>
+                        <div class="p-status p3-text">P3 (Yellow): <span id="p3-join">Waiting...</span></div>
+                        <div class="p-status p4-text">P4 (Blue): <span id="p4-join">Waiting...</span></div>
+                    </div>
+                    <button id="start-btn" style="display:none;">INITIALIZE SEQUENCE</button>
+                </div>
+                <!-- Pre-round / Question / Resolution UI -->
+                <div id="trivia-ui">
+                    <div id="timer">--</div>
+                    <div id="question-text">Select Difficulty Node</div>
+                    <div id="options-container">
+                        <!-- Options or Difficulty Buttons -->
+                    </div>
+                    <div id="player-status-array">
+                        <div class="status-indicator p1-border" id="p1-status">P1: Choosing...</div>
+                        <div class="status-indicator p2-border" id="p2-status">P2: Choosing...</div>
+                        <div class="status-indicator p3-border" id="p3-status">P3: Choosing...</div>
+                        <div class="status-indicator p4-border" id="p4-status">P4: Choosing...</div>
+                    </div>
+                </div>
+                <!-- Game Over UI -->
+                <div id="game-over-ui">
+                    <h2>SYSTEM TERMINATED</h2>
+                    <h3 id="winner-text"></h3>
+                    <button id="restart-btn">REBOOT</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Tokens will be generated in JS and appended to #game-container -->
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+:root {
+    --bg-color: #0d1117;
+    --panel-bg: rgba(22, 27, 34, 0.85);
+    --border-color: #30363d;
+    --text-main: #c9d1d9;
+    --text-muted: #8b949e;
+    
+    --p1-color: #ff3366; /* Red-ish pink */
+    --p2-color: #00ff66; /* Neon Green */
+    --p3-color: #ffcc00; /* Yellow */
+    --p4-color: #00ccff; /* Cyan/Blue */
+    
+    --safe-color: #21262d;
+    --glow-spread: 10px;
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'JetBrains Mono', monospace;
+    overflow: hidden; /* Prevent scrolling, it's a fixed app */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-image: 
+        radial-gradient(circle at center, rgba(0, 255, 102, 0.05) 0%, transparent 70%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+#app-wrapper {
+    display: flex;
+    gap: 30px;
+    align-items: stretch;
+    height: 800px;
+}
+#game-container {
+    position: relative;
+    width: 800px;
+    height: 800px;
+    border-radius: 12px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+}
+/* Central Widget (Now inside Side Panel) */
+#side-panel {
+    width: 350px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+#center-widget {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+}
+#phase-header {
+    width: 100%;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 5px;
+}
+#lobby-ui, #trivia-ui, #game-over-ui {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+}
+.active {
+    display: flex !important;
+}
+#lobby-ui h2 { margin-bottom: 5px; font-size: 1.2rem; }
+#lobby-ui p { color: var(--text-muted); font-size: 0.8rem; margin-bottom: 15px; }
+.player-join-status {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.p-status {
+    font-size: 0.8rem;
+    padding: 5px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+}
+.p1-text { color: var(--p1-color); border-color: rgba(255, 51, 102, 0.3); }
+.p2-text { color: var(--p2-color); border-color: rgba(0, 255, 102, 0.3); }
+.p3-text { color: var(--p3-color); border-color: rgba(255, 204, 0, 0.3); }
+.p4-text { color: var(--p4-color); border-color: rgba(0, 204, 255, 0.3); }
+.p-status span.ready {
+    color: #fff;
+    font-weight: bold;
+}
+button {
+    margin-top: auto;
+    background: var(--text-main);
+    color: var(--bg-color);
+    border: none;
+    padding: 8px 15px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+button:hover {
+    background: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(255,255,255,0.2);
+}
+/* Trivia UI */
+#timer {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 5px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+#question-text {
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#options-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 15px;
+}
+.option-btn {
+    background: var(--safe-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 8px;
+    font-size: 0.75rem;
+    border-radius: 4px;
+    word-break: break-word;
+    position: relative;
+}
+#player-status-array {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    width: 100%;
+    margin-top: auto;
+}
+.status-indicator {
+    font-size: 0.65rem;
+    padding: 4px;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    text-align: center;
+    background: #000;
+}
+.p1-border { border-left: 3px solid var(--p1-color); }
+.p2-border { border-left: 3px solid var(--p2-color); }
+.p3-border { border-left: 3px solid var(--p3-color); }
+.p4-border { border-left: 3px solid var(--p4-color); }
+/* Game Over UI */
+#winner-text {
+    font-size: 1.5rem;
+    margin: 20px 0;
+    text-transform: uppercase;
+    text-shadow: 0 0 15px currentColor;
+}
+/* Ludo Board */
+#board {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+.node {
+    position: absolute;
+    width: 40px; height: 40px;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px; /* Slightly squarish nodes */
+    transform: translate(-50%, -50%); /* Centered on coordinates */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    transition: all 0.3s;
+}
+.node.safe {
+    background: var(--safe-color);
+    border-color: #58a6ff;
+}
+.node.safe::after {
+    content: '';
+    position: absolute;
+    width: 20px; height: 20px;
+    border: 1px dashed #58a6ff;
+    border-radius: 50%;
+    animation: rotate 10s linear infinite;
+}
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+/* Home Paths */
+.home-node {
+    position: absolute;
+    width: 40px; height: 40px;
+    transform: translate(-50%, -50%);
+    border-radius: 8px;
+    opacity: 0.5;
+}
+/* Player Bases */
+.base {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 2px solid;
+    border-radius: 12px;
+    z-index: 5;
+    background: rgba(0,0,0,0.5);
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 15px;
+}
+.p1-base { top: 40px; left: 40px; border-color: var(--p1-color); box-shadow: inset 0 0 30px rgba(255, 51, 102, 0.2); }
+.p2-base { top: 40px; right: 40px; border-color: var(--p2-color); box-shadow: inset 0 0 30px rgba(0, 255, 102, 0.2); }
+.p3-base { bottom: 40px; right: 40px; border-color: var(--p3-color); box-shadow: inset 0 0 30px rgba(255, 204, 0, 0.2); }
+.p4-base { bottom: 40px; left: 40px; border-color: var(--p4-color); box-shadow: inset 0 0 30px rgba(0, 204, 255, 0.2); }
+/* Player Controls */
+.controls {
+    position: absolute;
+    width: 200px;
+    height: 40px;
+    z-index: 200;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+.p1-controls { top: 250px; left: 40px; }
+.p2-controls { top: 250px; right: 40px; }
+.p3-controls { bottom: 250px; right: 40px; }
+.p4-controls { bottom: 250px; left: 40px; }
+.controls button {
+    margin: 0;
+    font-size: 0.7rem;
+    padding: 6px;
+    flex: 1;
+}
+.base-spot {
+    width: 100%;
+    height: 100%;
+    border: 1px dashed rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* Tokens */
+.token {
+    position: absolute;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 50;
+    /* lerp handles left/top, but we can transition transform for micro adjustments */
+    transition: transform 0.1s, opacity 0.5s;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 0 10px currentColor, inset 0 0 5px rgba(255,255,255,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: #fff;
+    font-size: 14px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+.token.stacked {
+    /* If multiple tokens on same spot, JS will offset them slightly */
+    transform: translate(-50%, -50%) scale(0.8);
+}
+.token.p1 { background: var(--p1-color); color: var(--p1-color); }
+.token.p2 { background: var(--p2-color); color: var(--p2-color); }
+.token.p3 { background: var(--p3-color); color: var(--p3-color); }
+.token.p4 { background: var(--p4-color); color: var(--p4-color); }
+.token::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.4);
+}
+
+.token.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.token.valid-move {
+    cursor: pointer;
+    box-shadow: 0 0 20px #fff, inset 0 0 10px #fff;
+    animation: pulse 1.5s infinite;
+    z-index: 60;
+}
+@keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.2); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+.join-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #fff;
+    transition: background 0.2s;
+}
+.join-overlay:hover {
+    background: rgba(255,255,255,0.1);
+}
